@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMitra - Your Mental Wellness Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        
+        // Firebase config will be loaded from auth.js
+        window.firebaseModules = {
+            initializeApp,
+            getAuth
+        };
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo-link">
+                    <i class="fas fa-brain"></i>
+                    <span>MindMitra</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" onclick="showChatInterface(event)">Chat</a>
+                <a href="/resources" class="nav-link">Resources</a>
+                <a href="/privacy" class="nav-link">Privacy</a>
+                
+                <!-- Authentication UI -->
+                <div class="auth-section" id="authSection">
+                    <!-- Anonymous Mode -->
+                    <div class="anonymous-mode" id="anonymousMode">
+                        <a href="/signin" class="auth-btn secondary signin-link">
+                            <i class="fas fa-user"></i>
+                            Sign In
+                        </a>
+                        <span class="anonymous-label">Anonymous Mode</span>
+                    </div>
+                    
+                    <!-- Authenticated User -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-info" onclick="toggleUserDropdown()">
+                            <img id="userAvatar" src="" alt="User" class="user-avatar" style="display: none;">
+                            <div class="user-avatar-placeholder" id="userAvatarPlaceholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" onclick="showChatHistory()">
+                                <i class="fas fa-history"></i>
+                                Chat History
+                            </a>
+                            <a href="#" onclick="showUserProfile()">
+                                <i class="fas fa-user-cog"></i>
+                                Profile
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="signOut()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-content">
+                    <div class="content-tag">MENTAL WELLNESS</div>
+                    <h1>WE ARE <span class="highlight">MINDMITRA</span><br>WELLNESS</h1>
+                    <p>Your confidential AI companion for mental wellness, designed specifically for Indian youth. Get support whenever you need it, day or night.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Website Protection</h3>
+                            <p>We can design for you a website and we can upload your website and we can upload your website</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile & Desktop App</h3>
+                            <p>We can design for you mobile and desktop app and we can upload</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-palette"></i>
+                            <h3>UI & UX Design</h3>
+                            <p>We can design for you mobile and desktop app and we can upload</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-camera"></i>
+                            <h3>Editing Photo</h3>
+                            <p>We can design for you a website and we can upload your website and we can upload</p>
+                        </div>
+                    </div>
+                    
+                    <button class="start-chat-btn" onclick="startChat()">
+                        <i class="fas fa-comments"></i>
+                        VIEW ALL
+                    </button>
+                </div>
+                
+                <div class="welcome-image">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">VISIT SITE</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8.9</div>
+                    <div class="stat-label">PLEASURE</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3000+</div>
+                    <div class="stat-label">CUSTOMER</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">TEAM MEMBERS</div>
+                </div>
+                <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h3>24/7 Available</h3>
+                            <p>Get support whenever you need it, day or night</p>
+                        </div>
+                    </div>
+
+                    <div class="crisis-notice">
+                        <h3>🆘 In Crisis?</h3>
+                        <p>If you're having thoughts of suicide or self-harm, please reach out immediately:</p>
+                        <div class="emergency-contacts">
+                            <span><strong>Vandrevala Foundation:</strong> 1860-2662-345</span>
+                            <span><strong>AASRA:</strong> 022-27546669</span>
+                            <span><strong>Emergency:</strong> 102</span>
+                        </div>
+                    </div>
+
+                    <button class="start-chat-btn" onclick="startChat()">
+                        <i class="fas fa-comments"></i>
+                        Start Confidential Chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-interface" id="chatInterface" style="display: none;">
+                <!-- Left Sidebar -->
+                <div class="chat-sidebar" id="chatSidebar">
+                    <div class="sidebar-header">
+                        <button class="new-chat-btn" onclick="newConversation()">
+                            <i class="fas fa-plus"></i>
+                            New Chat
+                        </button>
+                    </div>
+                    
+                    <div class="chat-history" id="chatHistory">
+                        <div class="history-item active">
+                            <div class="history-title">Current Conversation</div>
+                            <div class="history-preview">How are you feeling today?</div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-footer">
+                        <div class="auth-status" id="authStatus">
+                            <div class="trial-info" id="trialInfo">
+                                <i class="fas fa-user-clock"></i>
+                                <span>Trial Mode - <span id="remainingQueries">3</span> queries left</span>
+                                <a href="/signin" class="upgrade-link">Sign in for unlimited access</a>
+                            </div>
+                            <div class="user-info" id="userInfo" style="display: none;">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="user-details">
+                                    <span class="user-name" id="userName">User</span>
+                                    <span class="user-status">Signed In</span>
+                                </div>
+                                <button class="logout-btn" onclick="signOut()" title="Sign Out">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Chat Area -->
+                <div class="chat-main">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <button class="sidebar-toggle" onclick="toggleSidebar()">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="chat-title">
+                            <h3>MindMitra - Mental Wellness AI</h3>
+                            <span class="chat-subtitle">Your confidential mental health companion</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="action-btn" onclick="showResources()" title="Mental Health Resources">
+                                <i class="fas fa-book-medical"></i>
+                            </button>
+                            <button class="action-btn" onclick="clearChat()" title="Clear Chat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Welcome Message -->
+                        <div class="message-container ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="message-content">
+                                    <p>Hello! I'm MindMitra, your confidential mental wellness companion. 🌟</p>
+                                    <p>I'm here to provide support for mental health concerns, emotional challenges, stress management, and related topics. This conversation is completely private and anonymous.</p>
+                                    <p>How are you feeling today? I'm here to listen and help. 💙</p>
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <div class="typing-avatar">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="typing-bubble">
+                                <div class="typing-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <div class="input-container">
+                                <textarea 
+                                    id="messageInput" 
+                                    placeholder="Message MindMitra..."
+                                    rows="1"
+                                    maxlength="2000"
+                                ></textarea>
+                                <button id="sendButton" onclick="sendMessage()" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="input-footer">
+                                <div class="quick-suggestions">
+                                    <button class="suggestion-btn" onclick="sendQuickMessage('I\'m feeling anxious')">
+                                        😰 Feeling anxious
+                                    </button>
+                                    <button class="suggestion-btn" onclick="sendQuickMessage('I\'m stressed about studies')">
+                                        📚 Study stress
+                                    </button>
+                                    <button class="suggestion-btn" onclick="sendQuickMessage('Family pressure')">
+                                        � Family pressure
+                                    </button>
+                                    <button class="suggestion-btn" onclick="sendQuickMessage('Need someone to talk')">
+                                        💬 Need to talk
+                                    </button>
+                                </div>
+                                <div class="input-info">
+                                    <span class="char-count"><span id="charCount">0</span>/2000</span>
+                                    <span class="disclaimer">MindMitra is designed for mental health support only</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Resources Modal -->
+    <div class="modal" id="resourcesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Quick Mental Health Resources</h3>
+                <button class="close-btn" onclick="closeModal('resourcesModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="resource-category">
+                    <h4>🆘 Crisis Support</h4>
+                    <div class="resource-list" id="crisisResources">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+                <div class="resource-category">
+                    <h4>🧘‍♀️ Self-Help Tools</h4>
+                    <div class="resource-list" id="selfHelpResources">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crisis Alert Modal -->
+    <div class="modal crisis-modal" id="crisisModal">
+        <div class="modal-content">
+            <div class="modal-header crisis-header">
+                <h3>🚨 Immediate Support Available</h3>
+            </div>
+            <div class="modal-body">
+                <div id="crisisContent"></div>
+                <div class="crisis-actions">
+                    <a href="tel:1860-2662-345" class="crisis-btn primary">
+                        <i class="fas fa-phone"></i>
+                        Call Crisis Helpline
+                    </a>
+                    <button class="crisis-btn secondary" onclick="closeModal('crisisModal')">
+                        Continue Conversation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MindMitra</h4>
+                    <p>AI-powered mental wellness support for Indian youth</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>Vandrevala Foundation: 1860-2662-345</p>
+                    <p>National Emergency: 102</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Disclaimer</h4>
+                    <p>This is not a substitute for professional mental health care. In crisis situations, please contact emergency services.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h3>Sign In to MindMitra</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-benefits">
+                    <h4>Why Sign In?</h4>
+                    <ul>
+                        <li><i class="fas fa-history"></i> Save and access your chat history</li>
+                        <li><i class="fas fa-user-cog"></i> Personalized mental wellness insights</li>
+                        <li><i class="fas fa-shield-alt"></i> Enhanced privacy and security</li>
+                        <li><i class="fas fa-mobile-alt"></i> Sync across all your devices</li>
+                    </ul>
+                </div>
+                
+                <div class="auth-options">
+                    <button class="auth-btn primary google-btn" onclick="signInWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+                    
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    
+                    <div class="auth-form" id="authForm">
+                        <div class="form-tabs">
+                            <button class="tab-btn active" onclick="switchAuthTab('signin')">Sign In</button>
+                            <button class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+                        </div>
+                        
+                        <form id="signinForm" class="auth-form-content">
+                            <div class="form-group">
+                                <input type="email" id="signinEmail" placeholder="Email" required>
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="password" id="signinPassword" placeholder="Password" required>
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <button type="submit" class="auth-btn primary">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Sign In
+                            </button>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword()">Forgot Password?</a>
+                        </form>
+                        
+                        <form id="signupForm" class="auth-form-content" style="display: none;">
+                            <div class="form-group">
+                                <input type="text" id="signupName" placeholder="Full Name" required>
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="signupEmail" placeholder="Email" required>
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required>
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <button type="submit" class="auth-btn primary">
+                                <i class="fas fa-user-plus"></i>
+                                Create Account
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="continue-anonymous">
+                        <button class="auth-btn secondary" onclick="continueAnonymously()">
+                            <i class="fas fa-user-secret"></i>
+                            Continue Anonymously
+                        </button>
+                        <p class="anonymous-note">Your conversations won't be saved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat History Modal -->
+    <div class="modal" id="chatHistoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chat History</h3>
+                <button class="close-btn" onclick="closeModal('chatHistoryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-history-list" id="chatHistoryList">
+                    <div class="loading">Loading your chat history...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal" id="userProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profile</h3>
+                <button class="close-btn" onclick="closeModal('userProfileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-content" id="profileContent">
+                    <div class="loading">Loading profile...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Simple version for immediate functionality -->
+    <script src="{{ url_for('static', filename='js/app-simple.js') }}"></script>
+    
+    <!-- Enhanced modules (loading in background) -->
+    <!--
+    <script type="module" src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/chat-service.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/app-enhanced-clean.js') }}"></script>
+    -->
+    
+    <!-- Debug helper -->
+    <script>
+        // Debug function to check functionality
+        window.checkFunctions = () => {
+            const functions = ['showLoginModal', 'showChatInterface', 'startChat', 'sendMessage'];
+            functions.forEach(func => {
+                console.log(func + ':', typeof window[func]);
+            });
+        };
+        
+        // Auto-check functions on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(window.checkFunctions, 1000);
+        });
+    </script>
+</body>
+</html>

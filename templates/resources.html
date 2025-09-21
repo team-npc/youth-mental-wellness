@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Resources - MindMitra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>MindMitra</span>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Chat</a>
+                <a href="/resources" class="nav-link active">Resources</a>
+                <a href="/privacy" class="nav-link">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="resources-content">
+                <h1>Mental Health Resources for Indian Youth</h1>
+                <p class="resources-intro">
+                    Comprehensive mental health resources, support services, and self-help tools specifically curated for young adults in India.
+                </p>
+
+                <!-- Crisis Resources -->
+                <section class="resource-category crisis-category">
+                    <h2>🚨 Emergency & Crisis Support</h2>
+                    <p class="category-description">
+                        If you're having thoughts of suicide, self-harm, or are in immediate danger, please reach out immediately:
+                    </p>
+                    <div class="resource-grid">
+                        <div class="resource-card crisis-card">
+                            <h3>Vandrevala Foundation</h3>
+                            <p>24/7 free crisis helpline with multilingual support</p>
+                            <div class="contact-info">
+                                <a href="tel:1860-2662-345" class="phone-link">📞 1860-2662-345</a>
+                                <a href="tel:1800-2333-330" class="phone-link">📞 1800-2333-330</a>
+                                <a href="https://www.vandrevalafoundation.com" target="_blank">🌐 Website</a>
+                            </div>
+                            <span class="availability">Available 24/7 • Free</span>
+                        </div>
+
+                        <div class="resource-card crisis-card">
+                            <h3>AASRA</h3>
+                            <p>Suicide prevention helpline based in Mumbai</p>
+                            <div class="contact-info">
+                                <a href="tel:022-27546669" class="phone-link">📞 022-27546669</a>
+                                <a href="mailto:aasrahelpline@yahoo.com" class="email-link">✉️ Email Support</a>
+                            </div>
+                            <span class="availability">Available 24/7 • Free</span>
+                        </div>
+
+                        <div class="resource-card crisis-card">
+                            <h3>Sneha Foundation</h3>
+                            <p>Chennai-based crisis intervention service</p>
+                            <div class="contact-info">
+                                <a href="tel:044-24640050" class="phone-link">📞 044-24640050</a>
+                                <a href="tel:044-24640060" class="phone-link">📞 044-24640060</a>
+                            </div>
+                            <span class="availability">Available 24/7 • Free</span>
+                        </div>
+
+                        <div class="resource-card crisis-card">
+                            <h3>National Emergency</h3>
+                            <p>Government emergency services</p>
+                            <div class="contact-info">
+                                <a href="tel:102" class="phone-link emergency">📞 102</a>
+                                <a href="tel:112" class="phone-link emergency">📞 112</a>
+                            </div>
+                            <span class="availability">Available 24/7 • Free</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Professional Help -->
+                <section class="resource-category">
+                    <h2>👨‍⚕️ Professional Mental Health Services</h2>
+                    <p class="category-description">
+                        Professional therapists, counselors, and mental health services across India:
+                    </p>
+                    <div class="resource-grid">
+                        <div class="resource-card">
+                            <h3>NIMHANS, Bangalore</h3>
+                            <p>Premier mental health institute offering comprehensive psychiatric services</p>
+                            <div class="contact-info">
+                                <a href="tel:080-26995000" class="phone-link">📞 080-2699-5000</a>
+                                <a href="https://nimhans.ac.in" target="_blank">🌐 Website</a>
+                            </div>
+                            <span class="availability">Government Institute • Affordable</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Mpower Centre, Mumbai</h3>
+                            <p>Youth-focused mental health services and counseling</p>
+                            <div class="contact-info">
+                                <a href="tel:1800-120-820050" class="phone-link">📞 1800-120-820050</a>
+                                <a href="https://mpowerminds.com" target="_blank">🌐 Website</a>
+                            </div>
+                            <span class="availability">Specialized for Youth • Various Plans</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Practo Online Therapy</h3>
+                            <p>Connect with licensed therapists online across India</p>
+                            <div class="contact-info">
+                                <a href="https://www.practo.com/consult/therapy" target="_blank">🌐 Book Session</a>
+                                <span class="feature">💻 Video Consultations</span>
+                            </div>
+                            <span class="availability">Online • Paid Service</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Your Local Community Health Center</h3>
+                            <p>Find government mental health services in your area</p>
+                            <div class="contact-info">
+                                <span class="info">📍 Search "Community Health Center + [Your City]"</span>
+                                <span class="info">💰 Often free or subsidized</span>
+                            </div>
+                            <span class="availability">Local Services • Usually Free</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Self-Help Tools -->
+                <section class="resource-category">
+                    <h2>🧘‍♀️ Self-Help Tools & Techniques</h2>
+                    <p class="category-description">
+                        Practical tools and techniques you can use anytime to manage stress, anxiety, and emotional challenges:
+                    </p>
+                    <div class="self-help-grid">
+                        <div class="self-help-card">
+                            <h3>🫁 Breathing Exercises</h3>
+                            <div class="technique">
+                                <h4>4-7-8 Technique</h4>
+                                <ol>
+                                    <li>Breathe in through nose for 4 counts</li>
+                                    <li>Hold breath for 7 counts</li>
+                                    <li>Exhale through mouth for 8 counts</li>
+                                    <li>Repeat 3-4 times</li>
+                                </ol>
+                                <span class="time">⏱️ 2-5 minutes</span>
+                            </div>
+                        </div>
+
+                        <div class="self-help-card">
+                            <h3>🌱 Grounding Techniques</h3>
+                            <div class="technique">
+                                <h4>5-4-3-2-1 Method</h4>
+                                <ul>
+                                    <li><strong>5</strong> things you can see</li>
+                                    <li><strong>4</strong> things you can touch</li>
+                                    <li><strong>3</strong> things you can hear</li>
+                                    <li><strong>2</strong> things you can smell</li>
+                                    <li><strong>1</strong> thing you can taste</li>
+                                </ul>
+                                <span class="time">⏱️ 3-5 minutes</span>
+                            </div>
+                        </div>
+
+                        <div class="self-help-card">
+                            <h3>📝 Journaling</h3>
+                            <div class="technique">
+                                <h4>Daily Gratitude Practice</h4>
+                                <p>Each day, write down:</p>
+                                <ul>
+                                    <li>3 things you're grateful for</li>
+                                    <li>1 positive moment from the day</li>
+                                    <li>1 thing you're looking forward to</li>
+                                </ul>
+                                <span class="time">⏱️ 10 minutes daily</span>
+                            </div>
+                        </div>
+
+                        <div class="self-help-card">
+                            <h3>🎯 Progressive Muscle Relaxation</h3>
+                            <div class="technique">
+                                <h4>Tension & Release</h4>
+                                <ol>
+                                    <li>Tense muscle groups for 5 seconds</li>
+                                    <li>Release and relax for 10 seconds</li>
+                                    <li>Start with toes, work up to head</li>
+                                    <li>Notice the contrast between tension and relaxation</li>
+                                </ol>
+                                <span class="time">⏱️ 10-20 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Online Resources -->
+                <section class="resource-category">
+                    <h2>💻 Online Support & Communities</h2>
+                    <div class="resource-grid">
+                        <div class="resource-card">
+                            <h3>7 Cups</h3>
+                            <p>Free anonymous peer support with trained listeners</p>
+                            <div class="contact-info">
+                                <a href="https://www.7cups.com" target="_blank">🌐 Visit Site</a>
+                                <span class="feature">💬 Text-based Support</span>
+                            </div>
+                            <span class="availability">Free • Anonymous</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>r/MentalHealthIndia</h3>
+                            <p>Reddit community for mental health discussions in Indian context</p>
+                            <div class="contact-info">
+                                <a href="https://www.reddit.com/r/MentalHealthIndia/" target="_blank">🌐 Join Community</a>
+                                <span class="feature">👥 Peer Support</span>
+                            </div>
+                            <span class="availability">Free • Community-driven</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Headspace</h3>
+                            <p>Guided meditation and mindfulness exercises</p>
+                            <div class="contact-info">
+                                <a href="https://www.headspace.com" target="_blank">🌐 Try Free</a>
+                                <span class="feature">🧘 Meditation App</span>
+                            </div>
+                            <span class="availability">Free Trial • Subscription</span>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Calm</h3>
+                            <p>Sleep stories, meditation, and relaxation tools</p>
+                            <div class="contact-info">
+                                <a href="https://www.calm.com" target="_blank">🌐 Download App</a>
+                                <span class="feature">😴 Sleep Support</span>
+                            </div>
+                            <span class="availability">Free Content • Premium Available</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Specific Situations -->
+                <section class="resource-category">
+                    <h2>🎯 Resources for Specific Situations</h2>
+                    <div class="situation-grid">
+                        <div class="situation-card">
+                            <h3>📚 Academic Stress</h3>
+                            <ul>
+                                <li>Break large tasks into smaller chunks</li>
+                                <li>Use Pomodoro Technique (25 min focus + 5 min break)</li>
+                                <li>Talk to teachers about extensions if needed</li>
+                                <li>Remember: grades don't define your worth</li>
+                            </ul>
+                        </div>
+
+                        <div class="situation-card">
+                            <h3>👨‍👩‍👧‍👦 Family Pressure</h3>
+                            <ul>
+                                <li>Have honest conversations about your feelings</li>
+                                <li>Set small, achievable goals to show progress</li>
+                                <li>Find one understanding family member</li>
+                                <li>Practice assertive communication</li>
+                            </ul>
+                        </div>
+
+                        <div class="situation-card">
+                            <h3>😰 Social Anxiety</h3>
+                            <ul>
+                                <li>Start with small social interactions</li>
+                                <li>Practice deep breathing before social situations</li>
+                                <li>Join clubs aligned with your interests</li>
+                                <li>Focus on listening rather than impressing</li>
+                            </ul>
+                        </div>
+
+                        <div class="situation-card">
+                            <h3>🔮 Future Anxiety</h3>
+                            <ul>
+                                <li>Focus on what you can control today</li>
+                                <li>Create flexible plans, not rigid expectations</li>
+                                <li>Talk to professionals in fields you're interested in</li>
+                                <li>Remember: career paths are rarely linear</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="resources-footer">
+                    <div class="important-reminder">
+                        <h3>🚨 Remember</h3>
+                        <p>If you're in immediate danger or having thoughts of self-harm, please contact emergency services (102) or a crisis helpline immediately. These resources are supportive tools but not substitutes for professional mental health care.</p>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <p>Want to suggest additional resources or share feedback? <a href="/">Chat with MindMitra</a> and let us know!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MindMitra</h4>
+                    <p>AI-powered mental wellness support for Indian youth</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>Vandrevala Foundation: 1860-2662-345</p>
+                    <p>National Emergency: 102</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Disclaimer</h4>
+                    <p>This is not a substitute for professional mental health care. In crisis situations, please contact emergency services.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .resources-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .resources-content h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .resources-intro {
+            font-size: var(--font-size-lg);
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .resource-category {
+            margin-bottom: var(--spacing-2xl);
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .crisis-category {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #fecaca;
+        }
+
+        .resource-category h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .crisis-category h2 {
+            color: var(--error-color);
+        }
+
+        .category-description {
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .resource-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: all var(--transition-normal);
+        }
+
+        .resource-card:hover {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .crisis-card {
+            background: white;
+            border: 2px solid #fecaca;
+            border-left: 4px solid var(--error-color);
+        }
+
+        .resource-card h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .resource-card p {
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.5;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .phone-link, .email-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-md);
+            background: var(--gray-100);
+            transition: all var(--transition-fast);
+            display: inline-block;
+        }
+
+        .phone-link.emergency {
+            background: var(--error-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .phone-link:hover, .email-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .feature, .info {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        .availability {
+            font-size: var(--font-size-sm);
+            color: var(--success-color);
+            font-weight: 500;
+            background: rgba(16, 185, 129, 0.1);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-md);
+            display: inline-block;
+        }
+
+        .self-help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .self-help-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .self-help-card h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .technique h4 {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .technique ol, .technique ul {
+            margin-bottom: var(--spacing-md);
+            padding-left: var(--spacing-lg);
+        }
+
+        .technique li {
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.5;
+        }
+
+        .time {
+            font-size: var(--font-size-sm);
+            color: var(--accent-color);
+            font-weight: 500;
+            background: rgba(245, 158, 11, 0.1);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-md);
+        }
+
+        .situation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .situation-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .situation-card h3 {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .situation-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .situation-card li {
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-lg);
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .situation-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: var(--font-size-lg);
+        }
+
+        .resources-footer {
+            margin-top: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .important-reminder {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #fecaca;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .important-reminder h3 {
+            color: var(--error-color);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .important-reminder p {
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .feedback-section {
+            background: var(--gray-100);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+        }
+
+        .feedback-section p {
+            color: var(--gray-700);
+            margin: 0;
+        }
+
+        .feedback-section a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .feedback-section a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .resource-grid, .self-help-grid, .situation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
